@@ -1,23 +1,29 @@
 package org.example.journal.entity;
 
+import org.bson.types.ObjectId;
+import org.springframework.data.annotation.Id;
+import org.springframework.data.mongodb.core.mapping.Document;
+
+import java.time.LocalDate;
+import java.util.Date;
+
+@Document
 public class JournalEntity {
-    private Long id;
+    @Id
+    private ObjectId id;
+
     private String name;
     private String description;
 
+    private LocalDate date;
+
     public JournalEntity() {}
 
-    public JournalEntity(Long id, String name, String description) {
-        this.id = id;
-        this.name = name;
-        this.description = description;
-    }
-
-    public Long getId() {
+    public ObjectId getId() {
         return id;
     }
 
-    public void setId(Long id) {
+    public void setId(ObjectId id) {
         this.id = id;
     }
 
@@ -35,5 +41,13 @@ public class JournalEntity {
 
     public void setDescription(String description) {
         this.description = description;
+    }
+
+    public LocalDate getDate() {
+        return date;
+    }
+
+    public void setDate(LocalDate date) {
+        this.date = date;
     }
 }
